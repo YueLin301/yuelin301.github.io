@@ -35,10 +35,12 @@
     #introduction summary {
       cursor: inherit;
     }
-    .cv-content li[data-publication="true"] > blockquote {
+    .cv-content li[data-publication="true"] > blockquote,
+    .cv-content li[data-publication="true"] > .pub-item-body > blockquote {
       margin-bottom: .75rem;
     }
-    .cv-content li[data-publication="true"] > blockquote + details {
+    .cv-content li[data-publication="true"] > blockquote + details,
+    .cv-content li[data-publication="true"] > .pub-item-body > blockquote + details {
       margin-top: 0 !important;
     }
     .cv-content .cv-section-title {

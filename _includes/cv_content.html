@@ -29,11 +29,11 @@ html[data-theme="dark"] .cv-profile .cv-accent-icon,
 html[data-mode="dark"] .cv-profile .cv-accent-icon {
 color: #aebcf0;
 }
-.cv-profile ul:not(.cv-affiliation-list):not(.academic-footprints-list):not(.hobbies-list):not(.contact-list):not(.profile-toc-list) > li {
+.cv-profile ul:not(.cv-affiliation-list):not(.academic-footprints-list):not(.hobbies-list):not(.contact-list):not(.profile-toc-list):not(.pub-list) > li {
 position: relative;
 list-style: none !important;
 }
-.cv-profile ul:not(.cv-affiliation-list):not(.academic-footprints-list):not(.hobbies-list):not(.contact-list):not(.profile-toc-list) > li::before {
+.cv-profile ul:not(.cv-affiliation-list):not(.academic-footprints-list):not(.hobbies-list):not(.contact-list):not(.profile-toc-list):not(.pub-list) > li::before {
 content: "" !important;
 position: absolute;
 top: 0.58em;
@@ -43,8 +43,8 @@ height: 0.54rem;
 background: #495485;
 clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
 }
-html[data-theme="dark"] .cv-profile ul:not(.cv-affiliation-list):not(.academic-footprints-list):not(.hobbies-list):not(.contact-list):not(.profile-toc-list) > li::before,
-html[data-mode="dark"] .cv-profile ul:not(.cv-affiliation-list):not(.academic-footprints-list):not(.hobbies-list):not(.contact-list):not(.profile-toc-list) > li::before {
+html[data-theme="dark"] .cv-profile ul:not(.cv-affiliation-list):not(.academic-footprints-list):not(.hobbies-list):not(.contact-list):not(.profile-toc-list):not(.pub-list) > li::before,
+html[data-mode="dark"] .cv-profile ul:not(.cv-affiliation-list):not(.academic-footprints-list):not(.hobbies-list):not(.contact-list):not(.profile-toc-list):not(.pub-list) > li::before {
 background: #aebcf0;
 }
 .cv-profile .cv-affiliation-list {
@@ -1008,7 +1008,7 @@ Research Assistant @ School of Data Science (2022.2 - 2024.8)<br />
 </div>
 <div class="pub-result-count" id="pub-result-count" role="status" aria-live="polite" aria-atomic="true">
 <span>Count</span>
-<strong id="pub-result-count-value">5</strong>
+<strong id="pub-result-count-value">8</strong>
 </div>
 </div>
 
@@ -1088,6 +1088,56 @@ letter-spacing: 0;
 line-height: 1;
 text-transform: none;
 font-variant-numeric: tabular-nums;
+}
+.cv-profile .pub-list {
+display: grid;
+row-gap: 1.1rem;
+margin: 0.75rem 0 0;
+padding-left: 0;
+padding-inline-start: 0;
+list-style: none;
+}
+.cv-profile .pub-list > li[data-publication="true"] {
+display: grid;
+grid-template-columns: 4.85rem minmax(0, 1fr);
+align-items: start;
+column-gap: 0.85rem;
+margin: 0;
+list-style: none;
+}
+.cv-profile .pub-venue-badge {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+box-sizing: border-box;
+width: 100%;
+min-height: 1.55rem;
+margin-top: 0.08rem;
+padding: 0.18rem 0.35rem;
+border: 1px solid #495485;
+border-radius: 0.35rem;
+background: #495485;
+color: #ffffff;
+font-size: 0.74rem;
+font-weight: 650;
+line-height: 1.2;
+letter-spacing: 0.02em;
+text-align: center;
+white-space: nowrap;
+user-select: none;
+box-shadow: 0 1px 2px rgba(33, 41, 78, 0.12);
+}
+.cv-profile .pub-list > li[data-published="false"] > .pub-venue-badge {
+border-color: #c8d3e3;
+background: #f4f7fb;
+color: #495485;
+box-shadow: none;
+}
+.cv-profile .pub-item-body {
+min-width: 0;
+}
+.cv-profile .pub-item-body > :last-child {
+margin-bottom: 0;
 }
 .pub-meta-line {
 margin: 0.38rem 0 0 !important;
@@ -1190,6 +1240,20 @@ html[data-mode="dark"] .cv-profile .pub-result-count::before,
 html[data-mode="dark"] .cv-profile .pub-result-count::after {
 background: #4b5365;
 }
+html[data-theme="dark"] .cv-profile .pub-venue-badge,
+html[data-mode="dark"] .cv-profile .pub-venue-badge {
+border-color: #8da5e8;
+background: #8da5e8;
+color: #17181d;
+box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+html[data-theme="dark"] .cv-profile .pub-list > li[data-published="false"] > .pub-venue-badge,
+html[data-mode="dark"] .cv-profile .pub-list > li[data-published="false"] > .pub-venue-badge {
+border-color: #4b5365;
+background: #2a2d35;
+color: #cbd5f5;
+box-shadow: none;
+}
 @media (prefers-color-scheme: dark) {
 html:not([data-theme]):not([data-mode]) .cv-profile .cv-identity-name {
 text-shadow: 0 3px 4px rgba(0, 0, 0, 0.3), 0 7px 16px rgba(0, 0, 0, 0.23);
@@ -1240,6 +1304,46 @@ html:not([data-theme]):not([data-mode]) .cv-profile .pub-result-count::before,
 html:not([data-theme]):not([data-mode]) .cv-profile .pub-result-count::after {
 background: #4b5365;
 }
+html:not([data-theme]):not([data-mode]) .cv-profile .pub-venue-badge {
+border-color: #8da5e8;
+background: #8da5e8;
+color: #17181d;
+box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+html:not([data-theme]):not([data-mode]) .cv-profile .pub-list > li[data-published="false"] > .pub-venue-badge {
+border-color: #4b5365;
+background: #2a2d35;
+color: #cbd5f5;
+box-shadow: none;
+}
+}
+@container (max-width: 36rem) {
+.cv-profile .pub-list > li[data-publication="true"] {
+grid-template-columns: minmax(0, 1fr);
+row-gap: 0.32rem;
+}
+.cv-profile .pub-venue-badge {
+width: auto;
+min-width: 4.1rem;
+justify-self: start;
+margin-top: 0;
+padding: 0.16rem 0.5rem;
+}
+}
+@supports not (container-type: inline-size) {
+@media (max-width: 688px) {
+.cv-profile .pub-list > li[data-publication="true"] {
+grid-template-columns: minmax(0, 1fr);
+row-gap: 0.32rem;
+}
+.cv-profile .pub-venue-badge {
+width: auto;
+min-width: 4.1rem;
+justify-self: start;
+margin-top: 0;
+padding: 0.16rem 0.5rem;
+}
+}
 }
 @container (max-width: 42rem) {
 .pub-control-group {
@@ -1283,9 +1387,76 @@ font-size: 13px;
 
 <div id="pub-by-time">
 <!-- Static chronological source of truth. JavaScript only filters the existing items. -->
+<h3 class="cv-subsection-title">2027</h3>
+<ul class="pub-list">
+<li data-publication="true" data-pub-year="2027" data-pub-sort="2027-04" data-published="true" data-first-author="false" data-representative="false" data-selected-paper="true">
+<span class="pub-venue-badge" translate="no">ICLR</span>
+<div class="pub-item-body"><span translate="no">SIMPLE: Verifiable Student-Improvement Feedback for Pretraining-Time Learning by Teaching.</span><br />
+<span translate="no">Ang Li, <strong>Yue Lin</strong>, Dan Qiao, Wenhao Li, Shuhui Zhu, Feifei Kou, Zhan Su, Prayag Tiwari, Hongyuan Zha, Baoxiang Wang.</span><br />
+<span translate="no"><em>International Conference on Learning Representations (ICLR). 2027.</em></span>
+<blockquote>
+<p class="pub-meta-line"><span class="pub-meta-label">Resources:</span>
+<a href="https://openreview.net/forum?id=6INfgJbusG">[Paper]</a></p>
+<p class="pub-meta-line"><span class="pub-meta-label">Category:</span> <span translate="no">Data Science</span></p>
+<p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> SIMPLE enables pretraining-time learning by teaching through verifiable student-improvement feedback.</p>
+</blockquote>
+<details style="margin-top: -10px;">
+<summary>[Expand Abstract]</summary>
+<div class="language-plaintext highlighter-rouge">
+<div class="code-header">
+<span data-label-text="Abstract"><i class="fas fa-code fa-fw small"></i></span>
+<span></span>
+</div>
+  <pre class="highlight" style="margin-left: 20px; white-space: pre-wrap; word-break: break-word;"><code>Learning-by-Teaching (LbT) requires feedback on whether a teacher helps a student, yet raw pretraining text provides no such feedback. Neither token-level proxy gaps nor hint validity alone can provide this feedback signal, while raw student improvement can be inflated by answer leakage. We introduce Student Improvement Mode of Pseudo Learning by Teaching (SIMPLE), a framework that constructs source-grounded teaching events and derives teacher-training feedback from answer-masked likelihood gains in frozen students. SIMPLE measures teaching utility as answer-masked gains in frozen students' answer log-likelihood, and grounding and anti-hacking checks decide which hints may receive credit at all. Coverage correction assigns zero utility to events without a valid candidate, so the metric jointly accounts for valid-hint availability and the usefulness of selected hints. The teacher learns through supervised hint imitation followed by reward-filtered preference refinement that prioritizes more useful hints over valid but less useful alternatives. Across eight benchmark-derived evaluations and two small-model backbones, SIMPLE attains the highest coverage-corrected teaching utility among the evaluated methods.</code></pre></div>
+</details>
+</div>
+</li>
+</ul>
 <h3 class="cv-subsection-title">2026</h3>
-<ul>
-<li data-publication="true" data-pub-year="2026" data-pub-sort="2026-12" data-published="true" data-first-author="true" data-representative="true" data-selected-paper="true"><span translate="no">The Reciprocity Gradient.</span><br />
+<ul class="pub-list">
+<li data-publication="true" data-pub-year="2026" data-pub-sort="2026-12-16" data-published="false" data-first-author="true" data-representative="false" data-selected-paper="true">
+<span class="pub-venue-badge" translate="no">arXiv</span>
+<div class="pub-item-body"><span translate="no">Weight-Space Response Oracles: Generalizing Program Equilibrium from Code to Neural Weights.</span><br />
+<span translate="no"><strong>Yue Lin</strong>, Baoxiang Wang, Wenhao Li, Shaokui Wei, Shuhui Zhu, Ang Li, Hongyuan Zha.</span><br />
+<span translate="no"><em>arXiv preprint. 2026-12-16.</em></span>
+<blockquote>
+<p class="pub-meta-line"><span class="pub-meta-label">Resources:</span>
+<a href="https://arxiv.org/abs/2612.26840">[arXiv]</a></p>
+<p class="pub-meta-line"><span class="pub-meta-label">Category:</span> <span translate="no">Data Science × Game Theory</span></p>
+<p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> Proposes Weights as Policy and Weight-Space Response Oracles (WSRO) to generalize program equilibrium from symbolic code to neural network weights, introducing a Function Equilibrium framework with an explicit reader and MILP-based exact white-box verification for feedforward ReLU networks.</p>
+</blockquote>
+<details style="margin-top: -10px;">
+<summary>[Expand Abstract]</summary>
+<div class="language-plaintext highlighter-rouge">
+<div class="code-header">
+<span data-label-text="Abstract"><i class="fas fa-code fa-fw small"></i></span>
+<span></span>
+</div>
+  <pre class="highlight" style="margin-left: 20px; white-space: pre-wrap; word-break: break-word;"><code>Action-level equilibria often trap self-interested agents in inefficient outcomes, and querying a large language model (LLM) at every step inherits these incentives at repeated inference cost. Committing to inspectable programs, as in Code as Policy and program equilibrium, sustains cooperation via pre-play inspection without per-step model calls, yet symbolic code grows unwieldy, generalizes poorly to unseen states, and resists direct numerical optimization. We propose Weights as Policy, where agents commit to neural architectures and parameters, and introduce Weight-Space Response Oracles (WSRO) to synthesize and edit neural policies against disclosed opponent mixtures. To analyze many-to-one commitments, our Function Equilibrium framework pairs each submission's executed policy with an explicit reader: functionally identical encodings can still trigger strategic deviations unless inspection is representation-invariant. Restricting to feedforward ReLU networks enables exact white-box semantic verification via mixed-integer linear programming (MILP), collapsing Function Equilibrium to function space.</code></pre></div>
+</details>
+<details>
+<summary>[Expand BibTeX]</summary>
+<div class="language-plaintext highlighter-rouge">
+<div class="code-header">
+<span data-label-text="BibTeX"><i class="fas fa-code fa-fw small"></i></span>
+<span></span>
+</div>
+  <pre class="highlight" style="margin-left: 20px;"><code>@misc{lin2026weightspace,
+  title={Weight-Space Response Oracles: Generalizing Program Equilibrium from Code to Neural Weights},
+  author={Lin, Yue and Wang, Baoxiang and Li, Wenhao and Wei, Shaokui and Zhu, Shuhui and Li, Ang and Zha, Hongyuan},
+  year={2026},
+  eprint={2612.26840},
+  archivePrefix={arXiv},
+  primaryClass={cs.GT},
+  doi={10.48550/arXiv.2612.26840},
+  url={https://arxiv.org/abs/2612.26840}
+}</code></pre></div>
+</details>
+</div>
+</li>
+<li data-publication="true" data-pub-year="2026" data-pub-sort="2026-12" data-published="true" data-first-author="true" data-representative="true" data-selected-paper="true">
+<span class="pub-venue-badge" translate="no">NeurIPS</span>
+<div class="pub-item-body"><span translate="no">The Reciprocity Gradient.</span><br />
 <span translate="no"><strong>Yue Lin</strong>, Pascal Poupart, Shuhui Zhu, Dan Qiao, Wenhao Li, Yuan Liu, Hongyuan Zha, Baoxiang Wang.</span><br />
 <span translate="no"><em>Advances in Neural Information Processing Systems (NeurIPS). 2026. Poster.</em></span>
 <blockquote>
@@ -1293,7 +1464,8 @@ font-size: 13px;
 <p class="pub-meta-line"><span class="pub-meta-label">Highlight:</span> This is one of my representative works.</p>
 <p class="pub-meta-line"><span class="pub-meta-label">Resources:</span>
 <a href="https://arxiv.org/abs/2605.08323">[arXiv]</a>
-<a href="https://github.com/YueLin301/TheReciprocityGradient">[Code]</a></p>
+<a href="https://github.com/YueLin301/TheReciprocityGradient">[Code]</a>
+<a href="{{ '/assets/img/2026-12-02-The-Reciprocity-Gradient/poster.pdf' | relative_url }}">[Poster]</a></p>
 <p class="pub-meta-line"><span class="pub-meta-label">Review scores:</span> 6/5/4 (out of 6; 4 = <em>borderline accept</em>).</p>
 <p class="pub-meta-line"><span class="pub-meta-label">Category:</span> <span translate="no">Data Science × Game Theory × Social Science</span></p>
 <p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> Derives a pure-RL reciprocity gradient that solves cross-agent influence attribution by differentiating future returns through chains of actions, evaluations, and other agents' responses, so an agent learns from scratch both how to behave under social scrutiny and how to influence reputations across the group and shift its broader social climate without reward shaping, centralized mechanisms, or reputation priors.</p>
@@ -1344,8 +1516,11 @@ font-size: 13px;
 <p>感谢导师们的指导，感谢合作者及身边人的支持。孩子终于又要到饭了🍌🐒</p>
 </article>
 </details>
+</div>
 </li>
-<li data-publication="true" data-pub-year="2026" data-pub-sort="2026-10-02" data-published="false" data-first-author="false" data-representative="false" data-selected-paper="false"><span translate="no">Ask, Relax, or Act? Evaluating Actionable Indeterminacy in LLM Preference Reasoning.</span><br />
+<li data-publication="true" data-pub-year="2026" data-pub-sort="2026-10-02" data-published="false" data-first-author="false" data-representative="false" data-selected-paper="true">
+<span class="pub-venue-badge" translate="no">arXiv</span>
+<div class="pub-item-body"><span translate="no">Ask, Relax, or Act? Evaluating Actionable Indeterminacy in LLM Preference Reasoning.</span><br />
 <span translate="no">Ang Li, <strong>Yue Lin</strong>, Feifei Kou, Zhan Su, Prayag Tiwari, Wenhao Li, Shuhui Zhu, Hongyuan Zha, Baoxiang Wang.</span><br />
 <span translate="no"><em>arXiv preprint. 2026-10-02.</em></span>
 <blockquote>
@@ -1381,8 +1556,11 @@ font-size: 13px;
   url={https://arxiv.org/abs/2610.03102}
 }</code></pre></div>
 </details>
+</div>
 </li>
-<li data-publication="true" data-pub-year="2026" data-pub-sort="2026-07" data-published="true" data-first-author="false" data-representative="false" data-selected-paper="true"><span translate="no">Verbalized Bayesian Persuasion.</span><br />
+<li data-publication="true" data-pub-year="2026" data-pub-sort="2026-07" data-published="true" data-first-author="false" data-representative="false" data-selected-paper="true">
+<span class="pub-venue-badge" translate="no">ICML</span>
+<div class="pub-item-body"><span translate="no">Verbalized Bayesian Persuasion.</span><br />
 <span translate="no">Wenhao Li, <strong>Yue Lin</strong>, Yun Hua, Xiangfeng Wang, Bo Jin, Hongyuan Zha, Baoxiang Wang.</span><br />
 <span translate="no"><em>International Conference on Machine Learning (ICML). 2026. Poster.</em></span>
 <blockquote>
@@ -1420,8 +1598,11 @@ font-size: 13px;
   url={https://openreview.net/forum?id=dc0WdvWSnB}
 }</code></pre></div>
 </details>
+</div>
 </li>
-<li data-publication="true" data-pub-year="2026" data-pub-sort="2026-07" data-published="true" data-first-author="false" data-representative="false" data-selected-paper="true"><span translate="no">Talk, Judge, Cooperate: Gossip-Driven Indirect Reciprocity in Self-Interested LLM Agents.</span><br />
+<li data-publication="true" data-pub-year="2026" data-pub-sort="2026-07" data-published="true" data-first-author="false" data-representative="false" data-selected-paper="true">
+<span class="pub-venue-badge" translate="no">ICML</span>
+<div class="pub-item-body"><span translate="no">Talk, Judge, Cooperate: Gossip-Driven Indirect Reciprocity in Self-Interested LLM Agents.</span><br />
 <span translate="no">Shuhui Zhu, <strong>Yue Lin</strong>, Shriya Kaistha, Wenhao Li, Baoxiang Wang, Hongyuan Zha, Gillian K. Hadfield, Pascal Poupart.</span><br />
 <span translate="no"><em>International Conference on Machine Learning (ICML). 2026. Poster.</em></span>
 <blockquote>
@@ -1460,11 +1641,14 @@ font-size: 13px;
   url={https://openreview.net/forum?id=jYxRNCfRaD}
 }</code></pre></div>
 </details>
+</div>
 </li>
 </ul>
 <h3 class="cv-subsection-title">2025</h3>
-<ul>
-<li data-publication="true" data-pub-year="2025" data-pub-sort="2025-12-24" data-published="false" data-first-author="true" data-representative="false" data-selected-paper="false"><span translate="no">Policy-Conditioned Policies for Multi-Agent Task Solving.</span><br />
+<ul class="pub-list">
+<li data-publication="true" data-pub-year="2025" data-pub-sort="2025-12-24" data-published="false" data-first-author="true" data-representative="false" data-selected-paper="false">
+<span class="pub-venue-badge" translate="no">arXiv</span>
+<div class="pub-item-body"><span translate="no">Policy-Conditioned Policies for Multi-Agent Task Solving.</span><br />
 <span translate="no"><strong>Yue Lin</strong>, Shuhui Zhu, Wenhao Li, Ang Li, Dan Qiao, Pascal Poupart, Hongyuan Zha, Baoxiang Wang.</span><br />
 <span translate="no"><em>arXiv preprint. 2025-12-24.</em></span>
 <blockquote>
@@ -1503,8 +1687,11 @@ font-size: 13px;
   url={https://arxiv.org/abs/2512.21024}
 }</code></pre></div>
 </details>
+</div>
 </li>
-<li data-publication="true" data-pub-year="2025" data-pub-sort="2025-07-10" data-published="true" data-first-author="true" data-representative="false" data-selected-paper="false"><span translate="no">Information Bargaining: Bilateral Commitment in Bayesian Persuasion.</span><br />
+<li data-publication="true" data-pub-year="2025" data-pub-sort="2025-07-10" data-published="true" data-first-author="true" data-representative="false" data-selected-paper="false">
+<span class="pub-venue-badge" translate="no" title="EC Workshop" aria-label="EC Workshop">EC-W</span>
+<div class="pub-item-body"><span translate="no">Information Bargaining: Bilateral Commitment in Bayesian Persuasion.</span><br />
 <span translate="no"><strong>Yue Lin</strong>, Shuhui Zhu, William A Cunningham, Wenhao Li, Pascal Poupart, Hongyuan Zha, Baoxiang Wang.</span><br />
 <span translate="no"><em>Workshop on Information Economics × Large Language Models at the ACM Conference on Economics and Computation (EC). 2025. Poster.</em></span>
 <blockquote>
@@ -1543,11 +1730,14 @@ font-size: 13px;
   url={https://arxiv.org/abs/2506.05876}
 }</code></pre></div>
 </details>
+</div>
 </li>
 </ul>
 <h3 class="cv-subsection-title">2024</h3>
-<ul>
-<li data-publication="true" data-pub-year="2024" data-published="false" data-first-author="true" data-representative="false" data-selected-paper="false"><span translate="no">History-Dependent Policy Gradient.</span><br />
+<ul class="pub-list">
+<li data-publication="true" data-pub-year="2024" data-published="false" data-first-author="true" data-representative="false" data-selected-paper="false">
+<span class="pub-venue-badge" translate="no">Draft</span>
+<div class="pub-item-body"><span translate="no">History-Dependent Policy Gradient.</span><br />
 <span translate="no"><strong>Yue Lin</strong>, Jiacheng Nie, Hongyuan Zha, Baoxiang Wang.</span><br />
 <span translate="no"><em>Draft. 2024.</em></span>
 <blockquote>
@@ -1565,25 +1755,14 @@ font-size: 13px;
 </div>
   <pre class="highlight" style="margin-left: 20px; white-space: pre-wrap; word-break: break-word;"><code>No stable abstract is available because this project did not result in a paper.</code></pre></div>
 </details>
-<details>
-<summary>[Expand BibTeX]</summary>
-<div class="language-plaintext highlighter-rouge">
-<div class="code-header">
-<span data-label-text="BibTeX"><i class="fas fa-code fa-fw small"></i></span>
-<span></span>
 </div>
-  <pre class="highlight" style="margin-left: 20px;"><code>@unpublished{lin2024history,
-  title={History-Dependent Policy Gradient},
-  author={Lin, Yue and Nie, Jiacheng and Zha, Hongyuan and Wang, Baoxiang},
-  note={Unpublished project; no manuscript was produced},
-  year={2024}
-}</code></pre></div>
-</details>
 </li>
 </ul>
 <h3 class="cv-subsection-title">2023</h3>
-<ul>
-<li data-publication="true" data-pub-year="2023" data-published="true" data-first-author="true" data-representative="true" data-selected-paper="true"><span translate="no">Information Design in Multi-Agent Reinforcement Learning.</span><br />
+<ul class="pub-list">
+<li data-publication="true" data-pub-year="2023" data-published="true" data-first-author="true" data-representative="true" data-selected-paper="true">
+<span class="pub-venue-badge" translate="no">NeurIPS</span>
+<div class="pub-item-body"><span translate="no">Information Design in Multi-Agent Reinforcement Learning.</span><br />
 <span translate="no"><strong>Yue Lin</strong>, Wenhao Li, Hongyuan Zha, Baoxiang Wang.</span><br />
 <span translate="no"><em>Advances in Neural Information Processing Systems (NeurIPS). 2023. Poster.</em></span>
 <blockquote>
@@ -1630,11 +1809,14 @@ font-size: 13px;
   url={https://proceedings.neurips.cc/paper_files/paper/2023/hash/511d7c4e61878cf08ece6351ea3c529e-Abstract-Conference.html}
 }</code></pre></div>
 </details>
+</div>
 </li>
 </ul>
 <h3 class="cv-subsection-title">2022</h3>
-<ul>
-<li data-publication="true" data-pub-year="2022" data-published="true" data-first-author="true" data-representative="false" data-selected-paper="false"><span translate="no">A snake-inspired path planning algorithm based on reinforcement learning and self-motion for hyper-redundant manipulators.</span><br />
+<ul class="pub-list">
+<li data-publication="true" data-pub-year="2022" data-published="true" data-first-author="true" data-representative="false" data-selected-paper="false">
+<span class="pub-venue-badge" translate="no">IJARS</span>
+<div class="pub-item-body"><span translate="no">A snake-inspired path planning algorithm based on reinforcement learning and self-motion for hyper-redundant manipulators.</span><br />
 <span translate="no"><strong>Yue Lin</strong>, Jianming Wang, Xuan Xiao, Ji Qu, Fatao Qin.</span><br />
 <span translate="no"><em>International Journal of Advanced Robotic Systems (IJARS). 2022.</em></span>
 <blockquote>
@@ -1674,11 +1856,14 @@ font-size: 13px;
   url={https://doi.org/10.1177/17298806221110022}
 }</code></pre></div>
 </details>
+</div>
 </li>
 </ul>
 <h3 class="cv-subsection-title">2021</h3>
-<ul>
-<li data-publication="true" data-pub-year="2021" data-published="true" data-first-author="true" data-representative="false" data-selected-paper="true"><span translate="no">Innovative Design and Simulation of a Transformable Robot with Flexibility and Versatility, RHex-T3.</span><br />
+<ul class="pub-list">
+<li data-publication="true" data-pub-year="2021" data-published="true" data-first-author="true" data-representative="false" data-selected-paper="true">
+<span class="pub-venue-badge" translate="no">ICRA</span>
+<div class="pub-item-body"><span translate="no">Innovative Design and Simulation of a Transformable Robot with Flexibility and Versatility, RHex-T3.</span><br />
 <span translate="no"><strong>Yue Lin</strong>, Yujia Tian, Yongjiang Xue, Shujun Han, Huaiyu Zhang, Wenxin Lai, Xuan Xiao.</span><br />
 <span translate="no"><em>International Conference on Robotics and Automation (ICRA). 2021. Oral.</em></span>
 <blockquote>
@@ -1718,6 +1903,7 @@ font-size: 13px;
   url={https://doi.org/10.1109/ICRA48506.2021.9561060}
 }</code></pre></div>
 </details>
+</div>
 </li>
 </ul>
 

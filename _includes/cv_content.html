@@ -994,17 +994,24 @@ Research Assistant @ School of Data Science (2022.2 - 2024.8)<br />
 <!-- [[Google Scholar]](https://scholar.google.com/citations?user=fbvQHX4AAAAJ&hl=zh-CN) -->
 
 <div class="pub-controls">
-<div class="pub-control-group" role="group" aria-label="Publication type">
+<div class="pub-control-group pub-type-controls" role="group" aria-label="Publication type">
 <span class="pub-control-label">Type</span>
-<button class="pub-view-btn" onclick="switchPubTypeFilter('all')" id="btn-pub-type-all" aria-pressed="false">All</button>
 <button class="pub-view-btn" onclick="switchPubTypeFilter('representative')" id="btn-pub-type-representative" aria-pressed="false">Representative</button>
+<button class="pub-view-btn" onclick="switchPubTypeFilter('top')" id="btn-pub-type-top" aria-pressed="false">Top</button>
 <button class="pub-view-btn pub-view-btn-active" onclick="switchPubTypeFilter('selected')" id="btn-pub-type-selected" aria-pressed="true">Selected</button>
-<button class="pub-view-btn" onclick="switchPubTypeFilter('published')" id="btn-pub-type-published" aria-pressed="false">Pubs Only</button>
+<button class="pub-view-btn" onclick="switchPubTypeFilter('published')" id="btn-pub-type-published" aria-pressed="false">Pubs</button>
+<button class="pub-view-btn" onclick="switchPubTypeFilter('manuscripts')" id="btn-pub-type-manuscripts" aria-pressed="false" title="Unpublished manuscripts, including arXiv preprints and drafts">Drafts</button>
+<button class="pub-view-btn" onclick="switchPubTypeFilter('all')" id="btn-pub-type-all" aria-pressed="false">All</button>
 </div>
 <div class="pub-control-group" role="group" aria-label="Publication authorship">
 <span class="pub-control-label">Authorship</span>
-<button class="pub-view-btn pub-view-btn-active" onclick="switchPubAuthorFilter('all')" id="btn-pub-author-all" aria-pressed="true">All</button>
 <button class="pub-view-btn" onclick="switchPubAuthorFilter('first-author')" id="btn-pub-author-first-author" aria-pressed="false">First Author</button>
+<button class="pub-view-btn pub-view-btn-active" onclick="switchPubAuthorFilter('all')" id="btn-pub-author-all" aria-pressed="true">All</button>
+</div>
+<div class="pub-control-group" role="group" aria-label="Publication view">
+<span class="pub-control-label">View</span>
+<button type="button" class="pub-view-btn pub-view-btn-active" onclick="switchPubView('full')" id="btn-pub-view-full" aria-controls="pub-by-time" aria-pressed="true">Full</button>
+<button type="button" class="pub-view-btn" onclick="switchPubView('compact')" id="btn-pub-view-compact" aria-controls="pub-by-time" aria-pressed="false">Compact</button>
 </div>
 <div class="pub-result-count" id="pub-result-count" role="status" aria-live="polite" aria-atomic="true">
 <span>Count</span>
@@ -1017,6 +1024,11 @@ Research Assistant @ School of Data Science (2022.2 - 2024.8)<br />
 display: grid;
 gap: 10px;
 margin: 10px 0 20px 0;
+}
+.pub-compact .pub-item-body > blockquote,
+.pub-compact .pub-item-body > details,
+.pub-compact .pub-presentation {
+display: none;
 }
 .pub-control-group {
 display: flex;
@@ -1346,6 +1358,17 @@ padding: 0.16rem 0.5rem;
 }
 }
 @container (max-width: 42rem) {
+.pub-type-controls {
+display: grid;
+grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pub-type-controls .pub-control-label {
+grid-column: 1 / -1;
+}
+.pub-type-controls .pub-view-btn {
+padding-inline: 5px;
+white-space: normal;
+}
 .pub-control-group {
 width: 100%;
 justify-content: center;
@@ -1361,6 +1384,11 @@ min-width: 4.5rem;
 min-height: 40px;
 padding: 7px 13px;
 font-size: 13px;
+}
+}
+@container (max-width: 26rem) {
+.pub-type-controls {
+grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 }
 @supports not (container-type: inline-size) {
@@ -1458,7 +1486,7 @@ font-size: 13px;
 <span class="pub-venue-badge" translate="no">NeurIPS</span>
 <div class="pub-item-body"><span translate="no">The Reciprocity Gradient.</span><br />
 <span translate="no"><strong>Yue Lin</strong>, Pascal Poupart, Shuhui Zhu, Dan Qiao, Wenhao Li, Yuan Liu, Hongyuan Zha, Baoxiang Wang.</span><br />
-<span translate="no"><em>Advances in Neural Information Processing Systems (NeurIPS). 2026. Poster.</em></span>
+<span translate="no"><em>Advances in Neural Information Processing Systems (NeurIPS). 2026.<span class="pub-presentation"> Poster.</span></em></span>
 <blockquote>
 
 <p class="pub-meta-line"><span class="pub-meta-label">Highlight:</span> This is one of my representative works.</p>
@@ -1562,7 +1590,7 @@ font-size: 13px;
 <span class="pub-venue-badge" translate="no">ICML</span>
 <div class="pub-item-body"><span translate="no">Verbalized Bayesian Persuasion.</span><br />
 <span translate="no">Wenhao Li, <strong>Yue Lin</strong>, Yun Hua, Xiangfeng Wang, Bo Jin, Hongyuan Zha, Baoxiang Wang.</span><br />
-<span translate="no"><em>International Conference on Machine Learning (ICML). 2026. Poster.</em></span>
+<span translate="no"><em>International Conference on Machine Learning (ICML). 2026.<span class="pub-presentation"> Poster.</span></em></span>
 <blockquote>
 <p class="pub-meta-line"><span class="pub-meta-label">Resources:</span>
 <a href="https://openreview.net/forum?id=dc0WdvWSnB">[Paper]</a> 
@@ -1604,7 +1632,7 @@ font-size: 13px;
 <span class="pub-venue-badge" translate="no">ICML</span>
 <div class="pub-item-body"><span translate="no">Talk, Judge, Cooperate: Gossip-Driven Indirect Reciprocity in Self-Interested LLM Agents.</span><br />
 <span translate="no">Shuhui Zhu, <strong>Yue Lin</strong>, Shriya Kaistha, Wenhao Li, Baoxiang Wang, Hongyuan Zha, Gillian K. Hadfield, Pascal Poupart.</span><br />
-<span translate="no"><em>International Conference on Machine Learning (ICML). 2026. Poster.</em></span>
+<span translate="no"><em>International Conference on Machine Learning (ICML). 2026.<span class="pub-presentation"> Poster.</span></em></span>
 <blockquote>
 <p class="pub-meta-line"><span class="pub-meta-label">Resources:</span>
 <a href="https://openreview.net/forum?id=jYxRNCfRaD">[Paper]</a>
@@ -1693,7 +1721,7 @@ font-size: 13px;
 <span class="pub-venue-badge" translate="no" title="EC Workshop" aria-label="EC Workshop">EC-W</span>
 <div class="pub-item-body"><span translate="no">Information Bargaining: Bilateral Commitment in Bayesian Persuasion.</span><br />
 <span translate="no"><strong>Yue Lin</strong>, Shuhui Zhu, William A Cunningham, Wenhao Li, Pascal Poupart, Hongyuan Zha, Baoxiang Wang.</span><br />
-<span translate="no"><em>Workshop on Information Economics × Large Language Models at the ACM Conference on Economics and Computation (EC). 2025. Poster.</em></span>
+<span translate="no"><em>Workshop on Information Economics × Large Language Models at the ACM Conference on Economics and Computation (EC). 2025.<span class="pub-presentation"> Poster.</span></em></span>
 <blockquote>
 <p class="pub-meta-line"><span class="pub-meta-label">Resources:</span>
 <a href="https://arxiv.org/abs/2506.05876">[Paper]</a>
@@ -1764,7 +1792,7 @@ font-size: 13px;
 <span class="pub-venue-badge" translate="no">NeurIPS</span>
 <div class="pub-item-body"><span translate="no">Information Design in Multi-Agent Reinforcement Learning.</span><br />
 <span translate="no"><strong>Yue Lin</strong>, Wenhao Li, Hongyuan Zha, Baoxiang Wang.</span><br />
-<span translate="no"><em>Advances in Neural Information Processing Systems (NeurIPS). 2023. Poster.</em></span>
+<span translate="no"><em>Advances in Neural Information Processing Systems (NeurIPS). 2023.<span class="pub-presentation"> Poster.</span></em></span>
 <blockquote>
 <p class="pub-meta-line"><span class="pub-meta-label">Highlight:</span> This is one of my representative works; as of 2026, my advisor also regards it as one of his representative works.</p>
 <p class="pub-meta-line"><span class="pub-meta-label">Resources:</span>
@@ -1865,7 +1893,7 @@ font-size: 13px;
 <span class="pub-venue-badge" translate="no">ICRA</span>
 <div class="pub-item-body"><span translate="no">Innovative Design and Simulation of a Transformable Robot with Flexibility and Versatility, RHex-T3.</span><br />
 <span translate="no"><strong>Yue Lin</strong>, Yujia Tian, Yongjiang Xue, Shujun Han, Huaiyu Zhang, Wenxin Lai, Xuan Xiao.</span><br />
-<span translate="no"><em>International Conference on Robotics and Automation (ICRA). 2021. Oral.</em></span>
+<span translate="no"><em>International Conference on Robotics and Automation (ICRA). 2021.<span class="pub-presentation"> Oral.</span></em></span>
 <blockquote>
 <p class="pub-meta-line"><span class="pub-meta-label">Resources:</span>
 <a href="https://ieeexplore.ieee.org/abstract/document/9561060">[Paper]</a> 
@@ -2000,6 +2028,7 @@ el.textContent = total;
 
 <p>Teaching Assistant @ The Chinese University of Hong Kong, Shenzhen</p>
 <ul>
+<li>[CSC6129] Reinforcement Learning (2026-27 Term 2).</li>
 <li>[MFE5340] Artificial Intelligence in Financial Engineering: Quantitative Investment (2026-27 Term 1).</li>
 <li>[CSC6021/AIR6001] Artificial Intelligence (2024-25 Term 2).</li>
 </ul>
@@ -3546,7 +3575,8 @@ syncClosingContent();
 </script>
 
 <script>
-var pubTypeFilters = ['all', 'representative', 'selected', 'published'];
+var pubTypeFilters = ['representative', 'top', 'selected', 'published', 'manuscripts', 'all'];
+var topConferenceVenues = ['NeurIPS', 'ICML', 'ICLR', 'ICRA'];
 var pubAuthorFilters = ['all', 'first-author'];
 var defaultPubTypeFilter = 'selected';
 var currentPubTypeFilter = defaultPubTypeFilter;
@@ -3576,10 +3606,17 @@ return items;
 function publicationMatchesFilter(item) {
 if (currentPubTypeFilter === 'representative' &&
     item.getAttribute('data-representative') !== 'true') return false;
+if (currentPubTypeFilter === 'top') {
+var venue = item.querySelector('.pub-venue-badge');
+if (!venue || topConferenceVenues.indexOf(venue.textContent.trim()) === -1 ||
+    item.getAttribute('data-published') !== 'true') return false;
+}
 if (currentPubTypeFilter === 'selected' &&
     item.getAttribute('data-selected-paper') !== 'true') return false;
 if (currentPubTypeFilter === 'published' &&
     item.getAttribute('data-published') !== 'true') return false;
+if (currentPubTypeFilter === 'manuscripts' &&
+    item.getAttribute('data-published') !== 'false') return false;
 if (currentPubAuthorFilter === 'first-author' &&
     item.getAttribute('data-first-author') !== 'true') return false;
 return true;
@@ -3664,7 +3701,13 @@ applyPubFilter();
 updatePublicationUrl();
 }
 
+function switchPubView(view) {
+document.getElementById('pub-by-time').classList.toggle('pub-compact', view === 'compact');
+updatePubFilterButtons('view', ['full', 'compact'], view);
+}
+
 function initializePublicationControls() {
+document.getElementById('btn-pub-type-top').title = topConferenceVenues.join(', ');
 restorePublicationFilters();
 window.addEventListener('popstate', restorePublicationFilters);
 }

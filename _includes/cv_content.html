@@ -996,22 +996,24 @@ Research Assistant @ School of Data Science (2022.2 - 2024.8)<br />
 <div class="pub-controls">
 <div class="pub-control-group pub-type-controls" role="group" aria-label="Publication type">
 <span class="pub-control-label">Type</span>
-<button class="pub-view-btn" onclick="switchPubTypeFilter('representative')" id="btn-pub-type-representative" aria-pressed="false">Representative</button>
+<button class="pub-view-btn" onclick="switchPubTypeFilter('representative')" id="btn-pub-type-representative" aria-pressed="false"><i class="fa-solid fa-star pub-rep-btn-icon" aria-hidden="true"></i>Representative</button>
 <button class="pub-view-btn" onclick="switchPubTypeFilter('top')" id="btn-pub-type-top" aria-pressed="false">Top</button>
 <button class="pub-view-btn pub-view-btn-active" onclick="switchPubTypeFilter('selected')" id="btn-pub-type-selected" aria-pressed="true">Selected</button>
 <button class="pub-view-btn" onclick="switchPubTypeFilter('published')" id="btn-pub-type-published" aria-pressed="false">Pubs</button>
 <button class="pub-view-btn" onclick="switchPubTypeFilter('manuscripts')" id="btn-pub-type-manuscripts" aria-pressed="false" title="Unpublished manuscripts, including arXiv preprints and drafts">Drafts</button>
 <button class="pub-view-btn" onclick="switchPubTypeFilter('all')" id="btn-pub-type-all" aria-pressed="false">All</button>
 </div>
+<div class="pub-control-row">
 <div class="pub-control-group" role="group" aria-label="Publication authorship">
 <span class="pub-control-label">Authorship</span>
 <button class="pub-view-btn" onclick="switchPubAuthorFilter('first-author')" id="btn-pub-author-first-author" aria-pressed="false">First Author</button>
 <button class="pub-view-btn pub-view-btn-active" onclick="switchPubAuthorFilter('all')" id="btn-pub-author-all" aria-pressed="true">All</button>
 </div>
-<div class="pub-control-group" role="group" aria-label="Publication view">
+<div class="pub-control-group pub-view-controls" role="group" aria-label="Publication view">
 <span class="pub-control-label">View</span>
 <button type="button" class="pub-view-btn pub-view-btn-active" onclick="switchPubView('full')" id="btn-pub-view-full" aria-controls="pub-by-time" aria-pressed="true">Full</button>
 <button type="button" class="pub-view-btn" onclick="switchPubView('compact')" id="btn-pub-view-compact" aria-controls="pub-by-time" aria-pressed="false">Compact</button>
+</div>
 </div>
 <div class="pub-result-count" id="pub-result-count" role="status" aria-live="polite" aria-atomic="true">
 <span>Count</span>
@@ -1030,17 +1032,32 @@ margin: 10px 0 20px 0;
 .pub-compact .pub-presentation {
 display: none;
 }
+.pub-control-row {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 10px 32px;
+}
 .pub-control-group {
 display: flex;
 flex-wrap: wrap;
 align-items: center;
 gap: 8px;
 }
+.pub-control-row .pub-control-group {
+flex: 0 0 auto;
+flex-wrap: nowrap;
+}
 .pub-control-label {
 flex: 0 0 82px;
+width: 82px;
 color: var(--text-color, #6a6a72);
 font-size: 13px;
 font-weight: 600;
+}
+.pub-view-controls .pub-control-label {
+flex: 0 0 auto;
+width: auto;
 }
 .pub-view-btn {
 max-width: 100%;
@@ -1067,6 +1084,17 @@ outline-offset: 2px;
 background: #495485;
 color: white;
 border-color: #495485;
+}
+.pub-rep-btn-icon {
+margin-right: 0.36em;
+font-size: 0.86em;
+color: #e3b53b;
+transition: color 120ms ease, filter 120ms ease;
+animation: pub-star-glint 3.6s ease-in-out infinite;
+}
+.pub-view-btn-active .pub-rep-btn-icon,
+.pub-view-btn-active:hover .pub-rep-btn-icon {
+color: #fae299;
 }
 .pub-result-count {
 display: flex;
@@ -1118,6 +1146,7 @@ margin: 0;
 list-style: none;
 }
 .cv-profile .pub-venue-badge {
+position: relative;
 display: inline-flex;
 align-items: center;
 justify-content: center;
@@ -1144,6 +1173,34 @@ border-color: #c8d3e3;
 background: #f4f7fb;
 color: #495485;
 box-shadow: none;
+}
+.cv-profile .pub-rep-pip {
+position: absolute;
+top: -0.4rem;
+right: -0.4rem;
+z-index: 1;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+color: #e3b53b;
+font-size: 0.84rem;
+line-height: 1;
+text-shadow: 0 1px 1.5px rgba(33, 41, 78, 0.18);
+animation: pub-star-glint 3.6s ease-in-out infinite;
+}
+@keyframes pub-star-glint {
+0%, 66%, 100% {
+filter: brightness(1) drop-shadow(0 0 1.5px rgba(240, 200, 86, 0.35));
+}
+83% {
+filter: brightness(1.22) drop-shadow(0 0 5.5px rgba(248, 214, 108, 0.88));
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.pub-rep-btn-icon,
+.cv-profile .pub-rep-pip {
+animation: none;
+}
 }
 .cv-profile .pub-item-body {
 min-width: 0;
@@ -1246,6 +1303,17 @@ border-color: #8da5e8;
 background: #8da5e8;
 color: #17181d;
 }
+html[data-theme="dark"] .cv-profile .pub-rep-btn-icon,
+html[data-mode="dark"] .cv-profile .pub-rep-btn-icon {
+color: #f7df8f;
+}
+html[data-theme="dark"] .cv-profile .pub-view-btn-active .pub-rep-btn-icon,
+html[data-theme="dark"] .cv-profile .pub-view-btn-active:hover .pub-rep-btn-icon,
+html[data-mode="dark"] .cv-profile .pub-view-btn-active .pub-rep-btn-icon,
+html[data-mode="dark"] .cv-profile .pub-view-btn-active:hover .pub-rep-btn-icon {
+color: currentColor;
+animation: none;
+}
 html[data-theme="dark"] .cv-profile .pub-result-count::before,
 html[data-theme="dark"] .cv-profile .pub-result-count::after,
 html[data-mode="dark"] .cv-profile .pub-result-count::before,
@@ -1265,6 +1333,11 @@ border-color: #4b5365;
 background: #2a2d35;
 color: #cbd5f5;
 box-shadow: none;
+}
+html[data-theme="dark"] .cv-profile .pub-rep-pip,
+html[data-mode="dark"] .cv-profile .pub-rep-pip {
+color: #f7df8f;
+text-shadow: 0 1px 2px rgba(15, 17, 24, 0.45);
 }
 @media (prefers-color-scheme: dark) {
 html:not([data-theme]):not([data-mode]) .cv-profile .cv-identity-name {
@@ -1312,6 +1385,14 @@ border-color: #8da5e8;
 background: #8da5e8;
 color: #17181d;
 }
+html:not([data-theme]):not([data-mode]) .cv-profile .pub-rep-btn-icon {
+color: #f7df8f;
+}
+html:not([data-theme]):not([data-mode]) .cv-profile .pub-view-btn-active .pub-rep-btn-icon,
+html:not([data-theme]):not([data-mode]) .cv-profile .pub-view-btn-active:hover .pub-rep-btn-icon {
+color: currentColor;
+animation: none;
+}
 html:not([data-theme]):not([data-mode]) .cv-profile .pub-result-count::before,
 html:not([data-theme]):not([data-mode]) .cv-profile .pub-result-count::after {
 background: #4b5365;
@@ -1328,6 +1409,10 @@ background: #2a2d35;
 color: #cbd5f5;
 box-shadow: none;
 }
+html:not([data-theme]):not([data-mode]) .cv-profile .pub-rep-pip {
+color: #f7df8f;
+text-shadow: 0 1px 2px rgba(15, 17, 24, 0.45);
+}
 }
 @container (max-width: 36rem) {
 .cv-profile .pub-list > li[data-publication="true"] {
@@ -1340,6 +1425,9 @@ min-width: 4.1rem;
 justify-self: start;
 margin-top: 0;
 padding: 0.16rem 0.5rem;
+}
+.cv-profile .pub-list > li[data-representative="true"] > .pub-venue-badge {
+padding-right: 0.68rem;
 }
 }
 @supports not (container-type: inline-size) {
@@ -1355,6 +1443,9 @@ justify-self: start;
 margin-top: 0;
 padding: 0.16rem 0.5rem;
 }
+.cv-profile .pub-list > li[data-representative="true"] > .pub-venue-badge {
+padding-right: 0.68rem;
+}
 }
 }
 @container (max-width: 42rem) {
@@ -1369,12 +1460,19 @@ grid-column: 1 / -1;
 padding-inline: 5px;
 white-space: normal;
 }
-.pub-control-group {
+.pub-control-row {
+gap: 10px;
+}
+.pub-control-group,
+.pub-control-row .pub-control-group {
+flex-wrap: wrap;
 width: 100%;
 justify-content: center;
 }
-.pub-control-label {
+.pub-control-label,
+.pub-view-controls .pub-control-label {
 flex-basis: 100%;
+width: 100%;
 margin-bottom: 1px;
 text-align: left;
 }
@@ -1393,12 +1491,19 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 @supports not (container-type: inline-size) {
 @media (max-width: 768px) {
-.pub-control-group {
+.pub-control-row {
+gap: 10px;
+}
+.pub-control-group,
+.pub-control-row .pub-control-group {
+flex-wrap: wrap;
 width: 100%;
 justify-content: center;
 }
-.pub-control-label {
+.pub-control-label,
+.pub-view-controls .pub-control-label {
 flex-basis: 100%;
+width: 100%;
 margin-bottom: 1px;
 text-align: left;
 }
@@ -1425,7 +1530,7 @@ font-size: 13px;
 <blockquote>
 <p class="pub-meta-line"><span class="pub-meta-label">Resources:</span>
 <a href="https://openreview.net/forum?id=6INfgJbusG">[Paper]</a></p>
-<p class="pub-meta-line"><span class="pub-meta-label">Category:</span> <span translate="no">Data Science</span></p>
+<p class="pub-meta-line"><span class="pub-meta-label">Tags:</span> <span translate="no">Large Language Models · Pretraining</span></p>
 <p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> SIMPLE enables pretraining-time learning by teaching through verifiable student-improvement feedback.</p>
 </blockquote>
 <details style="margin-top: -10px;">
@@ -1450,8 +1555,8 @@ font-size: 13px;
 <blockquote>
 <p class="pub-meta-line"><span class="pub-meta-label">Resources:</span>
 <a href="https://arxiv.org/abs/2612.26840">[arXiv]</a></p>
-<p class="pub-meta-line"><span class="pub-meta-label">Category:</span> <span translate="no">Data Science × Game Theory</span></p>
-<p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> Proposes Weights as Policy and Weight-Space Response Oracles (WSRO) to generalize program equilibrium from symbolic code to neural network weights, introducing a Function Equilibrium framework with an explicit reader and MILP-based exact white-box verification for feedforward ReLU networks.</p>
+<p class="pub-meta-line"><span class="pub-meta-label">Tags:</span> <span translate="no">Open-Source Game Theory · Multi-Agent Systems</span></p>
+<p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> Proposes Weights as Policy and WSRO to optimize inspectable neural policies, formalized by Function Equilibrium with exact MILP verification for ReLU networks.</p>
 </blockquote>
 <details style="margin-top: -10px;">
 <summary>[Expand Abstract]</summary>
@@ -1483,20 +1588,17 @@ font-size: 13px;
 </div>
 </li>
 <li data-publication="true" data-pub-year="2026" data-pub-sort="2026-12" data-published="true" data-first-author="true" data-representative="true" data-selected-paper="true">
-<span class="pub-venue-badge" translate="no">NeurIPS</span>
+<span class="pub-venue-badge" translate="no">NeurIPS<span class="pub-rep-pip" role="img" title="Representative work" aria-label="Representative work"><i class="fa-solid fa-star" aria-hidden="true"></i></span></span>
 <div class="pub-item-body"><span translate="no">The Reciprocity Gradient.</span><br />
 <span translate="no"><strong>Yue Lin</strong>, Pascal Poupart, Shuhui Zhu, Dan Qiao, Wenhao Li, Yuan Liu, Hongyuan Zha, Baoxiang Wang.</span><br />
 <span translate="no"><em>Advances in Neural Information Processing Systems (NeurIPS). 2026.<span class="pub-presentation"> Poster.</span></em></span>
 <blockquote>
-
-<p class="pub-meta-line"><span class="pub-meta-label">Highlight:</span> This is one of my representative works.</p>
 <p class="pub-meta-line"><span class="pub-meta-label">Resources:</span>
 <a href="https://arxiv.org/abs/2605.08323">[arXiv]</a>
 <a href="https://github.com/YueLin301/TheReciprocityGradient">[Code]</a>
 <a href="{{ '/assets/img/2026-12-02-The-Reciprocity-Gradient/poster.pdf' | relative_url }}">[Poster]</a></p>
-<p class="pub-meta-line"><span class="pub-meta-label">Review scores:</span> 6/5/4 (out of 6; 4 = <em>borderline accept</em>).</p>
-<p class="pub-meta-line"><span class="pub-meta-label">Category:</span> <span translate="no">Data Science × Game Theory × Social Science</span></p>
-<p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> Derives a pure-RL reciprocity gradient that solves cross-agent influence attribution by differentiating future returns through chains of actions, evaluations, and other agents' responses, so an agent learns from scratch both how to behave under social scrutiny and how to influence reputations across the group and shift its broader social climate without reward shaping, centralized mechanisms, or reputation priors.</p>
+<p class="pub-meta-line"><span class="pub-meta-label">Tags:</span> <span translate="no">Multi-Agent Reinforcement Learning · Game Theory · Computational Social Science</span></p>
+<p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> Solves influence attribution by differentiating returns through opponent-policy estimators along reputation chains, optimizing actions and evaluations without reward shaping.</p>
 </blockquote>
 <details style="margin-top: -10px;">
 <summary>[Expand Abstract]</summary>
@@ -1554,8 +1656,8 @@ font-size: 13px;
 <blockquote>
 <p class="pub-meta-line"><span class="pub-meta-label">Resources:</span>
 <a href="https://arxiv.org/abs/2610.03102">[arXiv]</a></p>
-<p class="pub-meta-line"><span class="pub-meta-label">Category:</span> <span translate="no">Data Science × Game Theory</span></p>
-<p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> Formalizes actionable indeterminacy and builds a solver-grounded benchmark to test whether an LLM acts when uncertainty is harmless, asks only when missing preferences or objectives block action, and minimally repairs infeasible constraints.</p>
+<p class="pub-meta-line"><span class="pub-meta-label">Tags:</span> <span translate="no">Large Language Models · Decision Making · Benchmarks &amp; Evaluation</span></p>
+<p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> Formalizes actionable indeterminacy with a solver-grounded benchmark: act under harmless uncertainty, ask only when blocked, or minimally repair infeasible constraints.</p>
 </blockquote>
 <details style="margin-top: -10px;">
 <summary>[Expand Abstract]</summary>
@@ -1596,8 +1698,8 @@ font-size: 13px;
 <a href="https://openreview.net/forum?id=dc0WdvWSnB">[Paper]</a> 
 <a href="https://arxiv.org/abs/2502.01587">[arXiv]</a> 
 <!-- [[Blog]](/posts/VBP/) --></p>
-<p class="pub-meta-line"><span class="pub-meta-label">Category:</span> <span translate="no">Data Science × Game Theory</span></p>
-<p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> Introduces a verbalized Bayesian-persuasion framework in which LLMs play sender and receiver while an equilibrium solver searches for natural-language messages the receiver has reason to follow, including in multi-stage dialogues.</p>
+<p class="pub-meta-line"><span class="pub-meta-label">Tags:</span> <span translate="no">LLM Agents · Game Theory · Information Design · Bayesian Persuasion</span></p>
+<p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> Extends Bayesian persuasion to multi-stage natural-language dialogues, pairing LLM senders and receivers with an equilibrium solver for incentive-compatible messages.</p>
 </blockquote>
 <details style="margin-top: -10px;">
 <summary>[Expand Abstract]</summary>
@@ -1639,8 +1741,8 @@ font-size: 13px;
 <a href="https://arxiv.org/abs/2602.07777">[arXiv]</a>
 <a href="https://github.com/shuhui-zhu/ALIGN">[Code]</a>
 <!-- [[Blog]](/posts/ALIGN/) --></p>
-<p class="pub-meta-line"><span class="pub-meta-label">Category:</span> <span translate="no">Data Science × Game Theory × Social Science</span></p>
-<p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> Introduces ALIGN, a decentralized mechanism in which self-interested language-model agents exchange open-ended, tone-graded gossip to build reputations, coordinate social norms, and isolate defectors.</p>
+<p class="pub-meta-line"><span class="pub-meta-label">Tags:</span> <span translate="no">LLM Agents · Game Theory · Computational Social Science</span></p>
+<p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> Introduces ALIGN, where decentralized LLM agents exchange open-ended, tone-graded gossip to build reputations, coordinate norms, and isolate defectors.</p>
 </blockquote>
 <details style="margin-top: -10px;">
 <summary>[Expand Abstract]</summary>
@@ -1684,8 +1786,8 @@ font-size: 13px;
 <p class="pub-meta-line"><span class="pub-meta-label">Resources:</span>
 <a href="https://arxiv.org/abs/2512.21024">[Manuscript]</a> 
 <!-- [[Blog]](/posts/PCP/) --></p>
-<p class="pub-meta-line"><span class="pub-meta-label">Category:</span> <span translate="no">Data Science × Game Theory</span></p>
-<p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> Represents each agent's strategy as readable source code and introduces Programmatic Iterated Best Response, where an LLM rewrites one policy against another using game rewards and unit tests as feedback.</p>
+<p class="pub-meta-line"><span class="pub-meta-label">Tags:</span> <span translate="no">LLM Agents · Multi-Agent Systems · Open-Source Game Theory</span></p>
+<p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> Operationalizes program equilibrium with source-code policies and Programmatic Iterated Best Response, where LLMs refine strategies from rewards and unit tests.</p>
 <p class="pub-meta-line"><span class="pub-meta-label">Note:</span> This work was scooped by <em>Evaluating LLMs in Open-Source Games</em>. We then planned a substantially improved version, but that follow-up direction was also scooped by Google DeepMind's <em>Code-Space Response Oracles: Generating Interpretable Multi-Agent Policies with Large Language Models</em>.</p>
 </blockquote>
 <details style="margin-top: -10px;">
@@ -1726,7 +1828,7 @@ font-size: 13px;
 <p class="pub-meta-line"><span class="pub-meta-label">Resources:</span>
 <a href="https://arxiv.org/abs/2506.05876">[Paper]</a>
 <a href="https://github.com/YueLin301/InformationBargaining">[Code &amp; Experiments]</a></p>
-<p class="pub-meta-line"><span class="pub-meta-label">Category:</span> <span translate="no">Game Theory</span></p>
+<p class="pub-meta-line"><span class="pub-meta-label">Tags:</span> <span translate="no">Game Theory · Information Design · Bargaining · Commitment</span></p>
 <p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> Recasts long-term Bayesian persuasion as two-sided bargaining with commitment on both sides, separating the value of private information from the advantage of proposing first.</p>
 <p class="pub-meta-line"><span class="pub-meta-label">Earlier title:</span> <em>Bayesian Persuasion as a Bargaining Game</em> (used at the EC '25 workshop).</p>
 </blockquote>
@@ -1770,7 +1872,7 @@ font-size: 13px;
 <span translate="no"><em>Draft. 2024.</em></span>
 <blockquote>
 <p class="pub-meta-line"><span class="pub-meta-label">Resources:</span> No public manuscript.</p>
-<p class="pub-meta-line"><span class="pub-meta-label">Category:</span> <span translate="no">Data Science × Game Theory</span></p>
+<p class="pub-meta-line"><span class="pub-meta-label">Tags:</span> <span translate="no">Multi-Agent Reinforcement Learning · Game Theory</span></p>
 <p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> Derives an exact policy gradient for non-stationary multi-agent learning systems by explicitly accounting for the histories of the other agents.</p>
 <p class="pub-meta-line"><span class="pub-meta-label">Note:</span> No paper was produced; our method was scooped by Google's paper <em>Multi-agent cooperation through learning-aware policy gradients</em> (<em>ICLR 2025</em>).</p>
 </blockquote>
@@ -1789,12 +1891,11 @@ font-size: 13px;
 <h3 class="cv-subsection-title">2023</h3>
 <ul class="pub-list">
 <li data-publication="true" data-pub-year="2023" data-published="true" data-first-author="true" data-representative="true" data-selected-paper="true">
-<span class="pub-venue-badge" translate="no">NeurIPS</span>
+<span class="pub-venue-badge" translate="no">NeurIPS<span class="pub-rep-pip" role="img" title="Representative work" aria-label="Representative work"><i class="fa-solid fa-star" aria-hidden="true"></i></span></span>
 <div class="pub-item-body"><span translate="no">Information Design in Multi-Agent Reinforcement Learning.</span><br />
 <span translate="no"><strong>Yue Lin</strong>, Wenhao Li, Hongyuan Zha, Baoxiang Wang.</span><br />
 <span translate="no"><em>Advances in Neural Information Processing Systems (NeurIPS). 2023.<span class="pub-presentation"> Poster.</span></em></span>
 <blockquote>
-<p class="pub-meta-line"><span class="pub-meta-label">Highlight:</span> This is one of my representative works; as of 2026, my advisor also regards it as one of his representative works.</p>
 <p class="pub-meta-line"><span class="pub-meta-label">Resources:</span>
 <a href="https://arxiv.org/abs/2305.06807">[Paper]</a>
 <a href="https://github.com/YueLin301/InformationDesignMARL">[Code]</a>
@@ -1807,8 +1908,8 @@ font-size: 13px;
 <a href="https://www.bilibili.com/video/BV1t142117Km?vd_source=b3cf9eb7cfe43c730613c5158a38e978">[Talk RLChina]</a>
 <a href="https://yuelin301.github.io/posts/IDMARL_patent/">[Patent]</a>
 <!-- [[Talk cn]](https://www.bilibili.com/video/BV1e94y177Dj/?share_source=copy_web&vd_source=b3cf9eb7cfe43c730613c5158a38e978&t=2825)   --></p>
-<p class="pub-meta-line"><span class="pub-meta-label">Category:</span> <span translate="no">Data Science × Game Theory</span></p>
-<p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> Introduces a Markov signaling game and an obedience-constrained signaling-gradient algorithm that learns what information to reveal over time so self-interested receivers are willing to follow the sender's recommendations.</p>
+<p class="pub-meta-line"><span class="pub-meta-label">Tags:</span> <span translate="no">Multi-Agent Reinforcement Learning · Game Theory · Information Design · Bayesian Persuasion</span></p>
+<p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> Formulates the Markov signaling game and an obedience-constrained signaling gradient to steer self-interested RL receivers via dynamic information revelation.</p>
 </blockquote>
 <details style="margin-top: -10px;">
 <summary>[Expand Abstract]</summary>
@@ -1852,8 +1953,8 @@ font-size: 13px;
 <a href="https://github.com/YueLin301/Swinging-Search-Crawling-Control">[Code]</a>
 <a href="https://yuelin301.github.io/posts/SSCC/">[Blog]</a>
 <a href="https://yuelin301.github.io/posts/SSCC/#videos">[Demo Video]</a></p>
-<p class="pub-meta-line"><span class="pub-meta-label">Category:</span> <span translate="no">Robotics</span></p>
-<p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> Introduces Swinging Search and Crawling Control, which uses reinforcement learning over the arm's self-motion to find a collision-free target configuration, then moves the arm toward it by crawling instead of searching every intermediate pose.</p>
+<p class="pub-meta-line"><span class="pub-meta-label">Tags:</span> <span translate="no">Robotics · Reinforcement Learning · Robotic Manipulators · Simulation · Dynamics</span></p>
+<p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> Introduces Swinging Search and Crawling Control, using RL over self-motion to find one collision-free target pose and crawling along it without per-step search.</p>
 </blockquote>
 <details style="margin-top: -10px;">
 <summary>[Expand Abstract]</summary>
@@ -1899,9 +2000,8 @@ font-size: 13px;
 <a href="https://ieeexplore.ieee.org/abstract/document/9561060">[Paper]</a> 
 <a href="https://yuelin301.github.io/posts/RHex-T3/">[Blog]</a> 
 <a href="https://yuelin301.github.io/posts/RHex-T3/#videos">[Demo Videos]</a></p>
-<p class="pub-meta-line"><span class="pub-meta-label">Category:</span> <span translate="no">Robotics</span></p>
-<p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> Introduces a two-degree-of-freedom transformable RHex design that switches among wheel, leg, claw, and hook modes for efficient travel, obstacle crossing, object transport, and ladder climbing.</p>
-<p class="pub-meta-line"><span class="pub-meta-label">Note:</span> I gave an oral presentation of this work at the conference in Xi’an.</p>
+<p class="pub-meta-line"><span class="pub-meta-label">Tags:</span> <span translate="no">Robotics · Mechanical Design · Simulation</span></p>
+<p class="pub-meta-line pub-tldr"><span class="pub-meta-label">TLDR:</span> Designs a 2-DoF transformable RHex robot switching among wheel, leg, claw, and hook modes for efficient travel, obstacle crossing, transport, and ladder climbing.</p>
 </blockquote>
 <details style="margin-top: -10px;">
 <summary>[Expand Abstract]</summary>
@@ -1991,25 +2091,25 @@ The high-scoring courses at the undergraduate level include the following:
 
 <p class="cv-icon-label"><i class="fa-solid fa-eye fa-fw cv-accent-icon" aria-hidden="true"></i>Independent Reviewer</p>
 <ul>
-<li>NeurIPS 2024 [6; 45615], 2025 [5; 32912], 2026 [4; 17738]</li>
-<li>ICLR 2025 [3; 21831], 2026 [1; 5994], 2027 [6; 15219]</li>
-<li>ICML 2025 [6; 32893], 2026 [6; 43185]</li>
-<li>AAAI 2027 [6; 20898]</li>
-<li>AAMAS 2027 [5; 9943]</li>
-<li>TMLR 2025 [2; 38363], 2026 [2; 10331]</li>
+<li>NeurIPS 2024 [6], 2025 [5], 2026 [4]</li>
+<li>ICLR 2025 [3], 2026 [1], 2027 [6]</li>
+<li>ICML 2025 [6], 2026 [6]</li>
+<li>AAAI 2027 [6]</li>
+<li>AAMAS 2027 [5]</li>
+<li>TMLR 2025 [2], 2026 [2]</li>
 </ul>
 
 <p class="cv-icon-label"><i class="fa-solid fa-hand-sparkles fa-fw cv-accent-icon" aria-hidden="true"></i>Volunteer</p>
 <ul>
-<li>ACL 2026 [1; 4155]</li>
-<li>AAMAS 2024 [3; 9876], 2025 [2; 4792], 2026 [2; 2303]</li>
-<li>ICML (Position) 2025 [2; 5016]</li>
+<li>ACL 2026 [1]</li>
+<li>AAMAS 2024 [3], 2025 [2], 2026 [2]</li>
+<li>ICML (Position) 2025 [2]</li>
 </ul>
 
 </div>
 
 <blockquote>
-<p>Format: [assigned manuscripts; review characters]. First “0”: invitation accepted, awaiting assignment; second “0”: assigned, review pending.<br />
+<p>Brackets show the number of papers reviewed.<br />
 Total reviews: <span id="total-reviews">62</span>.</p>
 </blockquote>
 <script>
@@ -2017,7 +2117,7 @@ Total reviews: <span id="total-reviews">62</span>.</p>
 var section = document.getElementById('prof-services');
 var el = document.getElementById('total-reviews');
 if (!section || !el) return;
-var pattern = /\[(\d+)(?:\s*[;,]\s*\d+)?\]/g;
+var pattern = /\[(\d+)\]/g;
 var match, total = 0, text = section.textContent;
 while ((match = pattern.exec(text)) !== null) { total += parseInt(match[1], 10); }
 el.textContent = total;
@@ -2028,9 +2128,9 @@ el.textContent = total;
 
 <p>Teaching Assistant @ The Chinese University of Hong Kong, Shenzhen</p>
 <ul>
-<li>[CSC6129] Reinforcement Learning (2026-27 Term 2).</li>
-<li>[MFE5340] Artificial Intelligence in Financial Engineering: Quantitative Investment (2026-27 Term 1).</li>
-<li>[CSC6021/AIR6001] Artificial Intelligence (2024-25 Term 2).</li>
+<li>Reinforcement Learning [CSC6129, 2026–27, Term 2]</li>
+<li>Artificial Intelligence in Financial Engineering: Quantitative Investment [MFE5340, 2026–27, Term 1]</li>
+<li>Artificial Intelligence [CSC6021/AIR6001, 2024–25, Term 2]</li>
 </ul>
 
 <h2 class="cv-section-title" id="patents"><i class="fa-solid fa-circle-check cv-section-icon" aria-hidden="true"></i>Patents</h2>
